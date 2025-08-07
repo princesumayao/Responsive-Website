@@ -1,0 +1,1923 @@
+@font-face {
+    font-family: myRobolt;
+    src: url(RoboltxMachine200.woff);
+  }
+
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+  
+  /*=============== GOOGLE FONTS ===============*/
+  @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+  
+  
+  @import url('https://fonts.googleapis.com/css2?family=Madimi+One&display=swap');
+  
+  
+  /*=============== VARIABLES CSS ===============*/
+  :root {
+    --header-height: 3.5rem;
+  
+    /*========== Colors ==========*/
+    /*Color mode HSL(hue, saturation, lightness)*/
+    --first-color: hsl(268, 58%, 48%);
+    --first-color-alt: hsl(268, 28%, 38%);
+    --second-color: hsl(335, 88%, 56%);
+    --second-color-alt: hsl(328, 78%, 38%);
+    --title-color: hsl(0, 0%, 100%);
+    --text-color: hsl(252, 100%, 87%);
+    --body-color: hsl(268, 58%, 22%);
+  
+    /*========== Font and typography ==========*/
+    /*.5rem = 8px | 1rem = 16px ...*/
+    --body-font: "Montserrat", sans-serif;
+    --biggest-font-size: 2rem;
+    --normal-font-size: .938rem;
+    --small-font-size: .813rem;
+  
+    /*========== Font weight ==========*/
+    --font-medium: 500;
+    --font-semi-bold: 600;
+    --font-bold: 700;
+  
+    /*========== z index ==========*/
+    --z-tooltip: 10;
+    --z-fixed: 100;
+  }
+  
+  /*========== Responsive typography ==========*/
+  @media screen and (min-width: 1152px) {
+    :root {
+      --biggest-font-size: 4rem;
+      --h3-font-size: 1.125rem;
+      --normal-font-size: 1rem;
+      --small-font-size: .875rem;
+    }
+  }
+  
+  /*=============== BASE ===============*/
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+  
+  
+  body {
+    font-family: var(--body-font);
+    font-size: var(--normal-font-size);
+    font-weight: var(--font-medium);
+    color: var(--text-color);
+  }
+
+  /*== for video bg==*/
+  .video-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .forrelative {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+
+  }
+  ul {
+    list-style: none;
+  }
+  
+  a {
+    text-decoration: none;
+  }
+  
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /*=============== REUSABLE CSS CLASSES ===============*/
+  .container {
+    max-width: 1120px;
+    margin-inline: 1.5rem;
+  }
+  
+  .main {
+    overflow: hidden; /* For animation */
+  }
+  
+  /*=============== HEADER & NAV ===============*/
+  .header { 
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background-color: #7813b646;
+    z-index: var(--z-fixed);  
+  }
+  
+  .nav {
+    position: relative;
+    height: var(--header-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .nav__logo,
+  .nav__toggle,
+  .nav__close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .nav__logo {
+    color: var(--text-color);
+    column-gap: .5rem;
+    font-weight: var(--font-semi-bold);  
+  }
+  
+  .nav__logo i {
+    font-size: 1.25rem;
+    font-weight: initial;
+  }
+  
+  .nav__toggle,
+  .nav__close {
+    background-color: var(--first-color-alt);
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+  /* Navigation for mobile devices */
+  @media screen and (max-width: 1023px) {
+    .nav__menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      background-color: var(--body-color);
+      width: 80%;
+      height: 100%;
+      box-shadow: 0 0 16px hsla(268, 58%, 4%, .2);
+      padding: 6rem 3rem;
+      flex-direction: column;
+      row-gap: 2.5rem;
+      transition: right .4s;
+    }
+    
+  
+  }
+  
+
+  .nav__list {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2.5rem;
+  
+  }
+  
+  .nav__link {
+    color: var(--text-color);
+    font-weight: var(--font-semi-bold);
+    transition: color .4s;
+  }
+  
+  .nav__link:hover {
+    color: var(--title-color);
+  }
+  
+  .nav__button {
+    display: inline-block;
+    width: max-content;
+    background-color: var(--body-color);
+    border: 2px solid var(--text-color);
+    padding: 1rem 3rem;
+    border-radius: 4rem;
+    color: var(--title-color);
+    font-weight: var(--font-semi-bold);
+  }
+  
+  .nav__close {
+    position: absolute;
+    top: .75rem;
+    right: 1.5rem;
+  }
+  /* Show menu */
+  .show-menu {
+    right: 0;
+  }
+  /*=============== ABOUT ===============*/
+
+  .about {
+      text-align: left;
+      margin-top: 5px;
+      grid-template-columns: 1550px 350px;
+      align-items: center;
+      z-index: 100;
+      margin-left: 20px;
+  }
+  .about .box h3 {
+    color: white;
+  }
+
+  .box {
+    z-index: 10;
+    padding: 50px;
+    display: inline-block;
+    margin-top: 180px;
+    margin-left: 100px;
+    border: 1px solid;
+    border-radius: 110px;
+    color: white;
+    background-color:hsla(268, 58%, 22%, 0.856);
+  }
+
+  .inside-box {
+    font-size: 1.50rem;
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+  }
+  
+  
+  .home__button {
+    display: inline-block;
+    /*background: linear-gradient(180deg,
+                var(--second-color),
+                var(--second-color-alt));*/
+    background-color: #470C6B;
+    padding: 1.125rem 3rem;
+    border-radius: 4rem;
+    color: var(--title-color);
+    font-weight: var(--font-semi-bold);
+    box-shadow: 0 8px 32px #000000/*hsla(268, 58%, 4%, .3)*/,
+                /*inset*/ 0 4px 8px #1E1E1E /*hsla(0, 0%, 100%, .4)*/;
+  }
+  
+  .home__images {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 250px;
+  }
+  
+  .home__images img {
+    position: absolute;
+  }
+  
+  .home__points {
+    width: 320px;
+    top: -1rem;
+  }
+  
+  .home__rocket {
+    width: 282px;
+    animation: spin 4s ease-out infinite;
+    z-index: 1;
+  }
+  
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg) 
+    }
+    50% {
+      transform: rotate(20deg) 
+    }
+  
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+  
+  .home__planet-1,
+  .home__planet-2,
+  .home__planet-3,
+  .home__planet-4,
+  .home__planet-astro {
+    display: none;
+  }
+  
+  .home__cloud-1,
+  .home__cloud-2{
+    position: absolute;
+    bottom: 0;
+    max-width: initial;
+  }
+  
+  .home__cloud-2 {
+    width: 500px;
+    right: -4rem;
+  }
+  
+  .home__cloud-1{
+    z-index: 1000;
+    width: 700px;
+    right: -6rem;
+  }
+  
+  section .shooting-star{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    animation: animateBg 50s linear infinite;
+  }
+  
+  @keyframes animateBg {
+    0%,100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+  }
+  
+  .shooting{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1),
+    0 0 20px rgba(255, 255, 255, 1);
+    animation: animate 3s linear infinite;
+  }
+  
+  .shooting::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 1px;
+    background: linear-gradient(90deg, #fff,
+    transparent);
+  }
+  
+  @keyframes animate {
+      0% {
+        transform: rotate(315deg) translateX(0);
+        opacity: 1;
+      }
+  
+      70% {
+        opacity: 1;
+      }
+  
+      100% {
+        transform: rotate(315deg) translateX(-1000px);
+        opacity: 0;
+      }
+  }
+  
+  .shooting:nth-child(1) {
+    top: 0;
+    right: 0;
+    left: initial;
+    animation-delay: 0;
+    animation-duration: 1s;
+  }
+  
+  .shooting:nth-child(2) {
+    top: 0;
+    right: 80px;
+    left: initial;
+    animation-delay: 0.2s;
+    animation-duration: 3s;
+  }
+  
+  .shooting:nth-child(3) {
+    top: 80px;
+    right: 0;
+    left: initial;
+    animation-delay: 0.4s;
+    animation-duration: 2s;
+  }
+  
+  .shooting:nth-child(4) {
+    top: 0px;
+    right: 180px;
+    left: initial;
+    animation-delay: 0.6s;
+    animation-duration: 1.5s;
+  }
+  
+  .shooting:nth-child(5) {
+    top: 0px;
+    right: 400px;
+    left: initial;
+    animation-delay: 0.8s;
+    animation-duration: 2.5s;
+  }
+  
+  .shooting:nth-child(6) {
+    top: 0px;
+    right: 600px;
+    left: initial;
+    animation-delay: 1s;
+    animation-duration: 3s;
+  }
+  
+  .shooting:nth-child(7) {
+    top: 300px;
+    right: 0px;
+    left: initial;
+    animation-delay: 1.2s;
+    animation-duration: 1.75s;
+  }
+  
+  .shooting:nth-child(8) {
+    top: 0px;
+    right: 700px;
+    left: initial;
+    animation-delay: 1.4s;
+    animation-duration: 1.75s;
+  }
+  
+  .shooting:nth-child(9) {
+    top: 0px;
+    right: 1000px;
+    left: initial;
+    animation-delay: 0.75s;
+    animation-duration: 2.75s;
+  }
+  
+  .shooting:nth-child(10) {
+    top: 0px;
+    right: 450px;
+    left: initial;
+    animation-delay: 2.75s;
+    animation-duration: 2.25s;
+  }
+  .form-control { 
+    background-color: #C8C8C8;
+  }
+  .form-signin {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: none;
+    border-radius: 10px;
+ }
+
+ .form-signin-heading {
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 35px;
+    text-align: center;
+    margin-bottom: 15px;
+ }
+ .form-signin input {
+    width: 100%;
+    margin-top: 3px;
+    margin-bottom: 10px;
+    padding: 16px;
+    border: 1px solid #C8C8C8;
+    border-radius: 40px;
+    font-size: 28px;
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+ }
+
+ .form-signin .btn {
+    font-size: 25px;
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+ }
+ .form-signin button {
+    width: 187px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background-color: #C8C8C8;
+    color: #000000;
+    cursor: pointer;
+ }
+ .butones {
+    text-align: center;
+ }
+
+ .butones a {
+    text-decoration: none;
+    color: black;
+ }
+
+ .hr-lines:before{
+    content:" ";
+    display: block;
+    height: 2px;
+    width: 150px;
+    position: absolute;
+    top: 50%;
+    left: 7rem;
+    background: rgb(255, 255, 255);
+  }
+
+  .hr-lines:after{
+    content:" ";
+    height: 2px;
+    width: 150px;
+    background: rgb(255, 255, 255);
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 7rem;
+  }
+  
+  
+  .hr-lines{
+    position: relative;
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-size: 30px;
+    position: relative;
+  }
+  
+  
+
+ .forget {
+    text-decoration: none;
+    color: white;
+ }
+
+ .forgeti {
+    display: block;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 30px;
+ }
+
+ .pesbuk, .saynup {
+    text-align: center;
+    font-family: "Space Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 2rem;
+ }
+
+ .lenk {
+    text-decoration: none;
+    color: white;
+ }
+  
+  
+  /*=============== BREAKPOINTS ===============*/
+  /* For small devices */
+  @media screen and (max-width: 300px) {
+    .container {
+      margin-inline: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .nav__button {
+      margin-top: 2.5rem;
+    }
+  
+    .home__title {
+      font-size: 1.85rem;
+    }
+  
+    .home__subtitle {
+      font-size: 0.72rem;
+    }
+  
+    .home__button {
+      display: inline-block;
+      /*background: linear-gradient(180deg,
+                  var(--second-color),
+                  var(--second-color-alt));*/
+      background-color: #470C6B;
+      cursor: pointer;
+      z-index: 5;
+      padding: 0.70rem 2rem;
+      border-radius: 4rem;
+      color: var(--title-color);
+      font-weight: var(--font-semi-bold);
+      box-shadow: 0 8px 32px #000000/*hsla(268, 58%, 4%, .3)*/,
+                  /*inset*/ 0 4px 8px #1E1E1E /*hsla(0, 0%, 100%, .4)*/;
+    }
+  
+    .home__rocket {
+      width: 182px;
+      animation: spin 4s ease-out infinite;
+      bottom: -3rem;
+      left: 1rem;
+      z-index: 1;
+    }
+    
+    .home__planet-1 {
+      width: 57px;
+      top: 2.25rem;
+      left: 3.175rem;
+      animation: spin 4s ease-out infinite;
+    }
+    
+    .home__planet-2 {
+      width: 70.3px;
+      right: 0.5rem;
+      top: 1rem;
+      animation: spin 4s ease-out infinite;
+    }
+    
+    .home__planet-3{
+      width: 145px;
+      bottom:-5rem;
+      right: 3rem;
+      animation: spin 4s ease-out infinite;
+    }
+    
+    .home__planet-4 {
+      width: 60px;
+      height: 85.6px;
+      bottom: 1rem;
+      right: 0.20rem;
+      animation: spin 4s ease-out infinite;
+    }
+
+    .home__planet-astro {
+        width: 60px;
+        height: 85.6px;
+        bottom: 1rem;
+        right: 0.20rem;
+        animation: spin 4s ease-out infinite;
+      }
+  
+    .home__cloud-1{
+      width: 1000px;
+      right: -35rem;
+      bottom: 0rem;
+    }
+  
+  }
+  
+  @media screen and (min-width: 301px) {
+    .container {
+      margin-inline: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .nav__button {
+      margin-top: 2.5rem;
+    }
+  
+    .home__title {
+      font-size: 1.85rem;
+    }
+  
+    .home__subtitle {
+      font-size: 0.72rem;
+    }
+  
+    .home__button {
+      display: inline-block;
+      /*background: linear-gradient(180deg,
+                  var(--second-color),
+                  var(--second-color-alt));*/
+      background-color: #470C6B;
+      cursor: pointer;
+      z-index: 5;
+      padding: 0.70rem 2rem;
+      border-radius: 4rem;
+      color: var(--title-color);
+      font-weight: var(--font-semi-bold);
+      box-shadow: 0 8px 32px #000000/*hsla(268, 58%, 4%, .3)*/,
+                  /*inset*/ 0 4px 8px #1E1E1E /*hsla(0, 0%, 100%, .4)*/;
+    }
+  
+    .home__images {
+      z-index: 10;
+    }
+    .home__rocket {
+      width: 172px;
+      animation: spin 4s ease-out infinite;
+      bottom: -3rem;
+      left: 2.50rem;
+      z-index: 1;
+    }
+    
+    .home__planet-1 {
+      width: 77px;
+      top: 0.25rem;
+      left: 3.175rem;
+      animation: spin 4s ease-out infinite;
+    }
+    
+    .home__planet-2 {
+      width: 80.3px;
+      right: 2.5rem;
+      top: 1rem;
+      animation: spin 4s ease-out infinite;
+    }
+    
+    .home__planet-3{
+      width: 165px;
+      bottom:-7rem;
+      right: 6rem;
+      animation: spin 4s ease-out infinite;
+    }
+    
+    .home__planet-4 {
+      width: 70px;
+      height: 85.6px;
+      bottom: 1rem;
+      right: 2.20rem;
+      animation: spin 4s ease-out infinite;
+    }
+
+    .home__planet-astro{
+        width: 165px;
+        bottom:-7rem;
+        right: 6rem;
+        animation: spin 4s ease-out infinite;
+      }
+  
+       .form-signin-heading {
+        font-size: 1.02rem;
+    }
+
+    .form-signin {
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: none;
+        border-radius: 10px;
+     }
+    
+     .form-signin input {
+        width: 100%;
+        margin-top: 3px;
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #C8C8C8;
+        border-radius: 40px;
+        font-size: 15px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+    
+     .form-signin .btn {
+        font-size: 15px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+     .form-signin button {
+        width: 137px;
+        padding: 10px;
+        border: none;
+        border-radius: 30px;
+        background-color: #C8C8C8;
+        color: #000000;
+        cursor: pointer;
+     }
+     .butones {
+        text-align: center;
+     }
+    
+     .butones a {
+        text-decoration: none;
+        color: black;
+     }
+    
+     .hr-lines:before{
+        content:" ";
+        display: block;
+        height: 2px;
+        width: 110px;
+        position: absolute;
+        top: 50%;
+        left: -2rem;
+        background: rgb(255, 255, 255);
+      }
+    
+      .hr-lines:after{
+        content:" ";
+        height: 2px;
+        width: 110px;
+        background: rgb(255, 255, 255);
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: -2rem;
+      }
+      
+      
+      .hr-lines{
+        position: relative;
+        text-align: center;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        font-size: 20px;
+        position: relative;
+      }
+      
+      
+    
+     .forget {
+        text-decoration: none;
+        color: white;
+     }
+    
+     .forgeti {
+        display: block;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 18px;
+     }
+    
+     .pesbuk, .saynup {
+        text-align: center;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 1.1rem;
+     }
+
+    .container {
+      margin-inline: 1rem;
+      font-size: 0.8rem;
+    }
+    .nav__button {
+      margin-top: 2.5rem;
+    }
+
+    .nav__menu {
+      z-index: 1000000;
+    }
+
+    .inside-box {
+        font-size: 1.3rem;
+        line-height: 1.4;
+        }
+    
+      .box {
+        width:350px;
+        height: 500px;
+        padding: 50px;
+        display: inline-block;
+        margin-top: 100px;
+        margin-left: -10px;
+        border: 1px solid;
+        border-radius: 150px;
+        color: white;
+        background-color:hsla(268, 58%, 22%, 0.856);
+      }
+        .about{
+          padding-top: 1rem;
+          grid-template-columns: 350px 500px;
+          display: grid;
+          row-gap: 2rem;
+          margin-left: 25px;
+        }
+      
+        .inside-box {
+          font-size: 1.4rem;
+          text-align: left;
+        }
+      
+        .home__planet-1 {
+          width: 107px;
+          left: -22rem;
+          top: -4rem;
+        }
+      
+        .home__planet-2 {
+          width: 100px;
+          right: 30rem;
+          top: -4rem;
+        }
+      
+        .home__planet-4 {
+          width: 150%;
+          right: 18rem;
+          bottom: -10rem;
+        }
+
+        .home__planet-astro {
+            width: 160px;
+            right: 43rem;
+            bottom: -13rem;
+          }
+        
+        .home__planet-1,
+        .home__planet-2,
+        .home__planet-astro,
+        .home__planet-4 {
+          display: block;
+        }
+    
+      .home__cloud-1 {
+        width: 2000px;
+        left: -35rem;
+        bottom: -4rem;
+      }
+  }
+  
+  @media screen and (min-width: 400px) {
+
+    .container {
+      margin-inline: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .nav__button {
+      margin-top: 2.5rem;
+    }
+
+    .form-signin-heading {
+        font-size: 1.02rem;
+    }
+
+    .form-signin {
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: none;
+        border-radius: 10px;
+     }
+    
+     .form-signin input {
+        width: 100%;
+        margin-top: 3px;
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #C8C8C8;
+        border-radius: 40px;
+        font-size: 15px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+    
+     .form-signin .btn {
+        font-size: 15px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+     .form-signin button {
+        width: 137px;
+        padding: 10px;
+        border: none;
+        border-radius: 30px;
+        background-color: #C8C8C8;
+        color: #000000;
+        cursor: pointer;
+     }
+     .butones {
+        text-align: center;
+     }
+    
+     .butones a {
+        text-decoration: none;
+        color: black;
+     }
+    
+     .hr-lines:before{
+        content:" ";
+        display: block;
+        height: 2px;
+        width: 110px;
+        position: absolute;
+        top: 50%;
+        left: -2rem;
+        background: rgb(255, 255, 255);
+      }
+    
+      .hr-lines:after{
+        content:" ";
+        height: 2px;
+        width: 110px;
+        background: rgb(255, 255, 255);
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: -2rem;
+      }
+      
+      
+      .hr-lines{
+        position: relative;
+        text-align: center;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        font-size: 20px;
+        position: relative;
+      }
+      
+      
+    
+     .forget {
+        text-decoration: none;
+        color: white;
+     }
+    
+     .forgeti {
+        display: block;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 18px;
+     }
+    
+     .pesbuk, .saynup {
+        text-align: center;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 1.1rem;
+     }
+
+    .container {
+      margin-inline: 1rem;
+      font-size: 0.8rem;
+    }
+    .nav__button {
+      margin-top: 2.5rem;
+    }
+
+    .nav__menu {
+      z-index: 1000000;
+    }
+
+    .inside-box {
+        font-size: 1.3rem;
+        line-height: 1.4;
+        }
+    
+      .box {
+        width:350px;
+        height: 500px;
+        padding: 50px;
+        display: inline-block;
+        margin-top: 100px;
+        margin-left: 10px;
+        border: 1px solid;
+        border-radius: 150px;
+        color: white;
+        background-color:hsla(268, 58%, 22%, 0.856);
+      }
+        .about{
+          padding-top: 1rem;
+          grid-template-columns: 350px 500px;
+          display: grid;
+          row-gap: 2rem;
+          margin-left: 25px;
+        }
+      
+        .inside-box {
+          font-size: 1.4rem;
+          text-align: left;
+        }
+      
+        .home__planet-1 {
+          width: 107px;
+          left: -22rem;
+          top: -4rem;
+        }
+      
+        .home__planet-2 {
+          width: 100px;
+          right: 30rem;
+          top: -4rem;
+        }
+      
+        .home__planet-4 {
+          width: 150%;
+          right: 18rem;
+          bottom: -10rem;
+        }
+
+        .home__planet-astro {
+            width: 160px;
+            right: 43rem;
+            bottom: -13rem;
+          }
+        
+        .home__planet-1,
+        .home__planet-2,
+        .home__planet-astro,
+        .home__planet-4 {
+          display: block;
+        }
+    
+      .home__cloud-1 {
+        width: 2000px;
+        left: -35rem;
+        bottom: -4rem;
+      }
+  }
+  /* For taller devices */
+  
+  
+  /* For medium devices */
+  @media screen and (min-width: 700px) {
+
+    .form-signin-heading {
+        font-size: 1.6rem;
+    }
+
+    .form-signin {
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: none;
+        border-radius: 10px;
+     }
+    
+     .form-signin input {
+        width: 100%;
+        margin-top: 3px;
+        margin-bottom: 10px;
+        padding: 14px;
+        border: 1px solid #C8C8C8;
+        border-radius: 40px;
+        font-size: 21px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+    
+     .form-signin .btn {
+        font-size: 20px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+     .form-signin button {
+        width: 187px;
+        padding: 13px;
+        border: none;
+        border-radius: 30px;
+        background-color: #C8C8C8;
+        color: #000000;
+        cursor: pointer;
+     }
+     .butones {
+        text-align: center;
+     }
+    
+     .butones a {
+        text-decoration: none;
+        color: black;
+     }
+    
+     .hr-lines:before{
+        content:" ";
+        display: block;
+        height: 2px;
+        width: 150px;
+        position: absolute;
+        top: 50%;
+        left: 1rem;
+        background: rgb(255, 255, 255);
+      }
+    
+      .hr-lines:after{
+        content:" ";
+        height: 2px;
+        width: 150px;
+        background: rgb(255, 255, 255);
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 1rem;
+      }
+      
+      
+      .hr-lines{
+        position: relative;
+        text-align: center;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        font-size: 25px;
+        position: relative;
+      }
+      
+      
+    
+     .forget {
+        text-decoration: none;
+        color: white;
+     }
+    
+     .forgeti {
+        display: block;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 25px;
+     }
+    
+     .pesbuk, .saynup {
+        text-align: center;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 1.7rem;
+     }
+
+    .container {
+      margin-inline: 1rem;
+      font-size: 0.8rem;
+    }
+    .nav__button {
+      margin-top: 2.5rem;
+    }
+
+    .nav__menu {
+      z-index: 1000000;
+    }
+
+    .inside-box {
+        font-size: 1.3rem;
+        line-height: 1.4;
+        }
+    
+      .box {
+        width:550px;
+        height: 650px;
+        padding: 50px;
+        display: inline-block;
+        margin-top: 100px;
+        margin-left: 80px;
+        border: 1px solid;
+        border-radius: 150px;
+        color: white;
+        background-color:hsla(268, 58%, 22%, 0.856);
+      }
+        .about{
+          padding-top: 1rem;
+          grid-template-columns: 350px 500px;
+          display: grid;
+          row-gap: 2rem;
+          margin-left: 25px;
+        }
+      
+        .inside-box {
+          font-size: 1.4rem;
+          text-align: left;
+        }
+      
+        .home__planet-1 {
+          width: 137px;
+          left: -19rem;
+          top: -8rem;
+        }
+      
+        .home__planet-2 {
+          width: 130px;
+          right: 11rem;
+          top: -8rem;
+        }
+      
+        .home__planet-4 {
+          width: 150%;
+          right: -1rem;
+          bottom: -13rem;
+        }
+
+        .home__planet-astro {
+            width: 200px;
+            right: 40rem;
+            bottom: -13rem;
+          }
+        
+        .home__planet-1,
+        .home__planet-2,
+        .home__planet-astro,
+        .home__planet-4 {
+          display: block;
+        }
+    
+      .home__cloud-1 {
+        width: 2000px;
+        left: -10rem;
+        bottom: -9rem;
+      }
+    }
+  
+  /* For large devices */
+  @media screen and (min-width: 1022px) {
+    .form-signin {
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: none;
+        border-radius: 10px;
+     }
+    
+     .form-signin-heading {
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 35px;
+        text-align: center;
+        margin-bottom: 15px;
+     }
+     .form-signin input {
+        width: 100%;
+        margin-top: 3px;
+        margin-bottom: 10px;
+        padding: 16px;
+        border: 1px solid #C8C8C8;
+        border-radius: 40px;
+        font-size: 28px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+    
+     .form-signin .btn {
+        font-size: 25px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+     .form-signin button {
+        width: 187px;
+        padding: 15px;
+        border: none;
+        border-radius: 30px;
+        background-color: #C8C8C8;
+        color: #000000;
+        cursor: pointer;
+     }
+     .butones {
+        text-align: center;
+     }
+    
+     .butones a {
+        text-decoration: none;
+        color: black;
+     }
+    
+     .hr-lines:before{
+        content:" ";
+        display: block;
+        height: 2px;
+        width: 150px;
+        position: absolute;
+        top: 50%;
+        left: 7rem;
+        background: rgb(255, 255, 255);
+      }
+    
+      .hr-lines:after{
+        content:" ";
+        height: 2px;
+        width: 150px;
+        background: rgb(255, 255, 255);
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 7rem;
+      }
+      
+      
+      .hr-lines{
+        position: relative;
+        text-align: center;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        font-size: 30px;
+        position: relative;
+      }
+      
+      
+    
+     .forget {
+        text-decoration: none;
+        color: white;
+     }
+    
+     .forgeti {
+        display: block;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 30px;
+     }
+    
+     .pesbuk, .saynup {
+        text-align: center;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 2rem;
+     }
+    
+    .nav {
+      height: calc(var(--header-height) + 2rem);
+      font-size: 1rem;
+    }
+
+    .nav__button {
+      margin-top: 0;
+    }
+  
+    .nav__toggle,
+    .nav__close {
+      display: none;
+    }
+  
+    .nav__menu {
+      width: 80%;
+      display: flex;
+      align-items: center;
+      column-gap: 2.5rem;
+    }
+  
+    .nav__list {
+      margin-left: 120px;
+      flex-direction: row;
+      column-gap: 2rem;
+    }
+  
+    .inside-box {
+        font-size: 1.3rem;
+        line-height: 1.4;
+        }
+    
+      .box {
+        width:750px;
+        height: 650px;
+        padding: 50px;
+        display: inline-block;
+        margin-top: 130px;
+        margin-left: 100px;
+        border: 1px solid;
+        border-radius: 150px;
+        color: white;
+        background-color:hsla(268, 58%, 22%, 0.856);
+      }
+        .about{
+          padding-top: 1rem;
+          grid-template-columns: 350px 500px;
+          display: grid;
+          row-gap: 2rem;
+          margin-left: 25px;
+        }
+      
+        .inside-box {
+          font-size: 1.4rem;
+          text-align: left;
+        }
+      
+        .home__planet-1 {
+          width: 137px;
+          left: -17rem;
+          top: -8rem;
+        }
+      
+        .home__planet-2 {
+          width: 130px;
+          right: -2rem;
+          top: -8rem;
+        }
+      
+        .home__planet-3 {
+          width: 368.9px;
+          right: 30rem;
+          bottom: -20rem;
+        }
+      
+        .home__planet-4 {
+          width: 150%;
+          right: -13rem;
+          bottom: -13rem;
+        }
+        
+        .home__planet-1,
+        .home__planet-2,
+        .home__planet-3,
+        .home__planet-4 {
+          display: block;
+        }
+
+        .home__planet-astro {
+            display: none;
+        }
+    
+      .home__cloud-1 {
+        width: 2000px;
+        left: -10rem;
+        bottom: -9rem;
+      }
+    }
+  
+  
+  @media screen and (min-width:  1280px) {
+
+    .form-signin {
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: none;
+        border-radius: 10px;
+     }
+    
+     .form-signin-heading {
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 35px;
+        text-align: center;
+        margin-bottom: 15px;
+     }
+     .form-signin input {
+        width: 100%;
+        margin-top: 3px;
+        margin-bottom: 10px;
+        padding: 16px;
+        border: 1px solid #C8C8C8;
+        border-radius: 40px;
+        font-size: 28px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+    
+     .form-signin .btn {
+        font-size: 25px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+     .form-signin button {
+        width: 187px;
+        padding: 15px;
+        border: none;
+        border-radius: 30px;
+        background-color: #C8C8C8;
+        color: #000000;
+        cursor: pointer;
+     }
+     .butones {
+        text-align: center;
+     }
+    
+     .butones a {
+        text-decoration: none;
+        color: black;
+     }
+    
+     .hr-lines:before{
+        content:" ";
+        display: block;
+        height: 2px;
+        width: 150px;
+        position: absolute;
+        top: 50%;
+        left: 7rem;
+        background: rgb(255, 255, 255);
+      }
+    
+      .hr-lines:after{
+        content:" ";
+        height: 2px;
+        width: 150px;
+        background: rgb(255, 255, 255);
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 7rem;
+      }
+      
+      
+      .hr-lines{
+        position: relative;
+        text-align: center;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        font-size: 30px;
+        position: relative;
+      }
+      
+      
+    
+     .forget {
+        text-decoration: none;
+        color: white;
+     }
+    
+     .forgeti {
+        display: block;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 30px;
+     }
+    
+     .pesbuk, .saynup {
+        text-align: center;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 2rem;
+     }
+
+    .container {
+      margin-inline: auto;
+    }
+
+    .nav__button {
+      margin-top: 0;
+    }
+  
+    .inside-box {
+        font-size: 1.3rem;
+        line-height: 1.4;
+        }
+    
+      .box {
+        width:900px;
+        height: 700px;
+        padding: 50px;
+        display: inline-block;
+        margin-top: 130px;
+        margin-left: 180px;
+        border: 1px solid;
+        border-radius: 150px;
+        color: white;
+        background-color:hsla(268, 58%, 22%, 0.856);
+      }
+        .about{
+          padding-top: 1rem;
+          grid-template-columns: 350px 500px;
+          display: grid;
+          row-gap: 2rem;
+          margin-left: 25px;
+        }
+      
+        .inside-box {
+          font-size: 1.4rem;
+          text-align: left;
+        }
+      
+        .home__planet-1 {
+          width: 137px;
+          left: -13rem;
+          top: -5rem;
+        }
+      
+        .home__planet-2 {
+          width: 130px;
+          right: -23rem;
+          top: -1rem;
+        }
+      
+        .home__planet-3 {
+          width: 368.9px;
+          right: 30rem;
+          bottom: -10rem;
+        }
+      
+        .home__planet-4 {
+          width: 150%;
+          right: -34rem;
+          bottom: -5rem;
+        }
+        
+        .home__planet-1,
+        .home__planet-2,
+        .home__planet-3,
+        .home__planet-4 {
+          display: block;
+        }
+
+        .home__planet-astro {
+            display: none;
+        }
+    
+      .home__cloud-1 {
+        width: 2000px;
+        left: -10rem;
+        bottom: -9rem;
+      }
+    }
+  
+  @media screen and (min-width: 1536px) {
+    .form-signin {
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: none;
+        border-radius: 10px;
+     }
+    
+     .form-signin-heading {
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 35px;
+        text-align: center;
+        margin-bottom: 15px;
+     }
+     .form-signin input {
+        width: 100%;
+        margin-top: 3px;
+        margin-bottom: 10px;
+        padding: 16px;
+        border: 1px solid #C8C8C8;
+        border-radius: 40px;
+        font-size: 28px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+    
+     .form-signin .btn {
+        font-size: 25px;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+     }
+     .form-signin button {
+        width: 187px;
+        padding: 15px;
+        border: none;
+        border-radius: 30px;
+        background-color: #C8C8C8;
+        color: #000000;
+        cursor: pointer;
+     }
+     .butones {
+        text-align: center;
+     }
+    
+     .butones a {
+        text-decoration: none;
+        color: black;
+     }
+    
+     .hr-lines:before{
+        content:" ";
+        display: block;
+        height: 2px;
+        width: 150px;
+        position: absolute;
+        top: 50%;
+        left: 7rem;
+        background: rgb(255, 255, 255);
+      }
+    
+      .hr-lines:after{
+        content:" ";
+        height: 2px;
+        width: 150px;
+        background: rgb(255, 255, 255);
+        display: block;
+        position: absolute;
+        top: 50%;
+        right: 7rem;
+      }
+      
+      
+      .hr-lines{
+        position: relative;
+        text-align: center;
+        margin-top: 15px;
+        margin-bottom: 5px;
+        font-size: 30px;
+        position: relative;
+      }
+      
+      
+    
+     .forget {
+        text-decoration: none;
+        color: white;
+     }
+    
+     .forgeti {
+        display: block;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 30px;
+     }
+    
+     .pesbuk, .saynup {
+        text-align: center;
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 2rem;
+     }
+    .header {
+      padding-left: 300px;
+    }
+  
+    .container {
+      margin-inline: auto;
+      margin-left: 70px;
+    }
+    .nav {
+      font-size: 1.40rem;
+    }
+    .nav__logo {
+    margin-left: -305px;
+    }
+    .nav__menu {
+      width: 80%;
+      display: flex;
+      align-items: center;
+      column-gap: 1.5rem;
+      padding-left: 90px;
+    }
+  
+    .inside-box {
+    font-size: 1.3rem;
+    line-height: 1.4;
+    }
+
+  .box {
+    width:1000px;
+    height: 700px;
+    padding: 50px;
+    display: inline-block;
+    margin-top: 130px;
+    margin-left: 400px;
+    border: 1px solid;
+    border-radius: 150px;
+    color: white;
+    background-color:hsla(268, 58%, 22%, 0.856);
+  }
+    .about{
+      padding-top: 1rem;
+      grid-template-columns: 350px 500px;
+      display: grid;
+      row-gap: 2rem;
+      margin-left: 25px;
+    }
+  
+    .inside-box {
+      font-size: 1.4rem;
+      text-align: left;
+    }
+  
+    .home__planet-1 {
+      width: 137px;
+      left: -8rem;
+      top: -8rem;
+    }
+  
+    .home__planet-2 {
+      width: 150px;
+      right: -48rem;
+      top: -1rem;
+    }
+  
+    .home__planet-3 {
+      width: 408.9px;
+      right: 25rem;
+      bottom: -15rem;
+    }
+  
+    .home__planet-4 {
+      width: 150%;
+      right: -60rem;
+      bottom: -5rem;
+    }
+
+    .home__planet-astro {
+        display: none;
+    }
+    
+    .home__planet-1,
+    .home__planet-2,
+    .home__planet-3,
+    .home__planet-4 {
+      display: block;
+    }
+
+  .home__cloud-1 {
+    width: 2200px;
+    left: -10rem;
+    bottom: -9rem;
+  }
+  }

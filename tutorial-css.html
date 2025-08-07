@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+   <html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <!--for logo_icon-->
+      <link rel="shortcut icon" href="assets/img/earth.svg" type="image/x-icon">
+
+      <!--=============== REMIXICONS ===============-->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css" crossorigin="">
+
+      <link rel="stylesheet" href="/assets/css/tutorial-css.css">
+
+      <title>Galaxy of Code</title>
+   </head>
+   <body>
+      <div class="video-container">
+         <video autoplay muted loop>
+            <source src="Star background.mp4" type="video/mp4">
+          </video>
+      <!--==================== HEADER ====================-->
+      <div class="forrelative">
+      <header class="header" id="header">
+         <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+               <i class="ri-rocket-2-line"></i>Galaxy of Code
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+               <ul class="nav__list">
+                  <li class="nav__item">
+                     <a href="index.html" class="nav__link">Home</a>
+                  </li>
+
+                  <li class="nav__item">
+                     <a href="about.html" class="nav__link">About</a>
+                  </li>
+
+                  <li class="nav__item">
+                     <a href="tutorial-home.html" class="nav__link">Tutorials</a>
+                  </li>
+
+                  <li class="nav__item">
+                     <a href="contact.html" class="nav__link">Contact Us</a>
+                  </li>
+               </ul>
+
+               <a href="login.html" class="nav__button">Login</a>
+
+               <div class="nav__close" id="nav-close">
+                  <i class="ri-close-line"></i>
+               </div>
+            </div>
+
+            <div class="nav__toggle" id="nav-toggle">
+               <i class="ri-rocket-2-fill"></i>
+            </div>
+         </nav>
+      </header>
+
+      <div id="slider">
+   <input type="radio" name="slider" id="slide1" checked>
+   <input type="radio" name="slider" id="slide2">
+   <input type="radio" name="slider" id="slide3">
+   <input type="radio" name="slider" id="slide4">
+   <input type="radio" name="slider" id="slide5">
+   <input type="radio" name="slider" id="slide6">
+   <input type="radio" name="slider" id="slide7">
+   <div id="slides">
+      <div id="overflow">
+         <div class="inner">
+            <div class="slide slide_1">
+               <div class="slide-content">
+                  <a href="tutorial-home.html" class="homies"><h1 class="homie">BACK</h1></a>
+                  <h2 class="head_title"><u>CASCADING STYLE SHEET</u></h2>
+                  <p class="def">CSS is the language we use to style a Web page.<br> <br> <br>
+                    
+                    <p class="def1">What is CSS?
+                     <p class="bul"> <br>
+                        • CSS stands for Cascading Style Sheets <br>
+                        • CSS describes how HTML elements are to be displayed on screen, paper, or in other media<br>
+                        • CSS saves a lot of work. It can control the layout of multiple web pages all at once<br>
+                        • External stylesheets are stored in CSS files<br> <br> <br>
+                    </p>
+                  </p>
+                  </p>
+               </div>
+            </div>
+            <div class="slide slide_2">
+               <div class="slide-content">
+                  <a href="tutorial-home.html" class="homies"><h1 class="homie">BACK</h1></a>
+                  <h2 class="head_title2"><u>CASCADING STYLE SHEET </u></h2> <br> <br>
+                    
+                    <p class="def2">Why Use CSS?
+                     <p class="bul1"> <br>
+                        CSS is used to define styles for your web pages, including the design, layout and variations in display <br>
+                         for different devices and screen sizes. </p> <br> <br>
+
+                         <p class="infobul">
+                        • HTML was NEVER intended to contain tags for formatting a web page!<br>
+
+                        • HTML was created to describe the content of a web page, like:<br>
+
+                        <code class="flag">&lt;h1&gt;</code>This is a heading<code class="flag">&lt;/h1&gt;</code><br>
+
+                        <code class="flag">&lt;p&gt;</code>This is a paragraph.<code class="flag">&lt;/p&gt;</code><br>
+
+                        • When tags like <code class="flag">&lt;font&gt;</code>, and color attributes were added to the HTML 3.2 specification, it started a nightmare for web developers. <br> 
+                        Development of large websites, where fonts and color information were added to every single page, became a long and expensive process.<br>
+
+                        • To solve this problem, the World Wide Web Consortium (W3C) created CSS.<br>
+
+                        • CSS removed the style formatting from the HTML page!<br>
+                     </p>
+                    </p>
+                  </p>
+               </div>
+            </div>
+            <div class="slide slide_3">
+               <div class="slide-content">
+                  <a href="tutorial-home.html" class="homies"><h1 class="homie">BACK</h1></a>
+                  <h2 class="head_title3"><u>CASCADING STYLE SHEET </u></h2> <br> <br>
+                    
+                    <p class="def3">CSS Syntax
+                     <p class="bul3"> <br>
+                        CSS selectors are used to "find" (or select) the HTML elements you want to style. <br>
+                        We can divide CSS selectors into five categories: <br> 
+                     <p class="infobul3">
+                  • The selector points to the HTML element you want to style. <br>
+
+                  • The declaration block contains one or more declarations separated by semicolons.<br>
+                  
+                  • Each declaration includes a CSS property name and a value, separated by a colon.<br>
+                  
+                  • Multiple CSS declarations are separated with semicolons, and declaration blocks are surrounded by curly braces.
+                    </p>
+                  </p>
+
+                  <div class="forinputcss">
+                     <div class="left">
+                     <label class="etsiemel">HTML</label><br>
+                     <textarea id="htmls-code" onkeyup="runs()"></textarea>
+                     
+                     <label class="stylesheet">CSS</label><br>
+                     <textarea id="css-code" onkeyup="runs()"></textarea>
+                  </div>
+                  <div class="right">
+                     <label class="etsiemel">OUTPUT</label>
+                     <iframe id="output"></iframe>
+                  </div>
+                     </div>
+                  </p>
+               </div>
+            </div>
+            <div class="slide slide_4">
+               <div class="slide-content">
+                  <a href="tutorial-home.html" class="homies"><h1 class="homie">BACK</h1></a>
+                  <h2 class="head_title4"><u>CASCADING STYLE SHEET </u></h2> <br> <br>
+                    
+                    <p class="def4">CSS Selectors
+                     <p class="bul"> <br>
+                        CSS is used to define styles for your web pages, including the design, layout and variations in display <br>
+                         for different devices and screen sizes. </p> <br> <br>
+                     <p class="bul4"> <br>
+                  • Simple selectors (select elements based on name, id, class) <br>
+                  • Combinator selectors (select elements based on a specific relationship between them)<br>
+                  • Pseudo-class selectors (select elements based on a certain state)<br>
+                  • Pseudo-elements selectors (select and style a part of an element)<br>
+                  • Attribute selectors (select elements based on an attribute or attribute value)
+                    </p>
+                    <p class="def4-bottom">The CSS element Selector
+                     <p class="bul"> <br>
+                        The element selector selects HTML elements based on the element name.</p>
+                    </p>
+                  </p>
+               </div>
+            </div>
+            <div class="slide slide_5">
+               <div class="slide-content">
+                  <a href="tutorial-home.html" class="homies"><h1 class="homie">BACK</h1></a>
+                  <h2 class="head_title5"><u>CASCADING STYLE SHEET </u></h2> <br> <br>
+                    
+                    <p class="def5">The CSS id Selector
+                     <p class="bul5"> <br>
+                  • The id selector uses the id attribute of an HTML element to select a specific element. <br>
+
+                  • The id of an element is unique within a page, so the id selector is used to select one unique element! <br>
+                  
+                  • To select an element with a specific id, write a hash (#) character, followed by the id of the element.<br>
+                    </p>
+
+                    <p class="def5">The CSS class Selector
+                     <p class="bul5"> <br>
+                  • The class selector selects HTML elements with a specific class attribute. <br>
+
+                  • To select elements with a specific class, write a period (.) character, followed by the class name.<br>
+                    </p>
+
+                    <p class="def5">The CSS Universal Selector
+                     <p class="bul"> <br>
+                  • The universal selector (*) selects all HTML elements on the page.<br>
+                    </p>
+                  </p>
+                  </p>
+               </div>
+            </div>
+            <div class="slide slide_6">
+               <div class="slide-content">
+                  <a href="tutorial-home.html" class="homies"><h1 class="homie">BACK</h1></a>
+                  <h2 class="head_title6"><u>CASCADING STYLE SHEET </u></h2> <br> <br>
+                  
+                    
+                    <p class="def6">CSS Backgrounds
+                     <p class="bul6"> <br>
+                        The CSS background properties are used to add background effects for elements. </p> <br> <br>
+
+                         <p class="infobul6">
+                        • The background-color property specifies the background color of an element.<br>
+
+                        • The opacity property specifies the opacity/transparency of an element.<br>
+                        • The background-image property specifies an image to use as the background of an element.<br>
+                     </p>
+
+                     <p class="def6">CSS Borders
+                        <p class="bul6"> <br>
+                           The CSS border properties allow you to specify the style, width, and color of an element's border. <br>
+                           The border-style property specifies what kind of border to display.</p> <br> <br>
+   
+                            <p class="infobul6">
+                           • dotted - Defines a dotted border <br>
+                           • dashed - Defines a dashed border <br>
+                           • solid - Defines a solid border <br> 
+                           • double - Defines a double border<br>
+                           • groove - Defines a 3D grooved border. The effect depends on the border-color value <br>
+                           • ridge - Defines a 3D ridged border. The effect depends on the border-color value <br> 
+                           • inset - Defines a 3D inset border. The effect depends on the border-color value <br>
+                           • outset - Defines a 3D outset border. The effect depends on the border-color value <br>
+                           • none - Defines no border <br>
+                           • hidden - Defines a hidden border<br>
+                        </p> 
+                       </p>
+
+                    </p>
+                  </p>
+               </div>
+            </div>
+            <div class="slide slide_7">
+                <div class="slide-content">
+                  <a href="tutorial-home.html" class="homies"><h1 class="homie">BACK</h1></a>
+                  <h2 class="head_title7"><u>CASCADING STYLE SHEET </u></h2> <br> <br>
+                    
+                    <p class="def7">CSS Margins
+                     <p class="bul7"> <br>
+                        The CSS margin properties are used to create space around elements, outside of any defined borders. <br>
+                        With CSS, you have full control over the margins. There are properties for setting the margin for each side of an element (top, right, bottom, and left).</p> <br> <br>
+                        
+                        <div class="forinput">
+                           <div class="lefti">
+                              <label class="etsiemel7"><u>EXERCISE</u>: Add a 20 pixels left margin to the <code class="flag">&lt;h1&gt;</code> element.</label>
+                              <p class="bul6"> <br>
+                              <code class="flag6">&lt;style&gt;</code><br>
+                              h1 &#123;<br>
+                              <textarea id="answerInputsa" rows="1" cols="30" oninput="checkAnswerCSS()"></textarea><br>
+                              &#125; <br>
+                              <code class="flag6">&lt;/style&gt;</code><br>
+                              <code class="flag6">&lt;body&gt;</code><br>
+                              <span class="lalang"><code class="flag6">&lt;h1&gt;</code>This is a heading<code class="flag6">&lt;/h1&gt;</code></span> <br>
+                              <span class="lalang"></span><code class="flag6">&lt;p&gt;</code>This is a paragraph<code class="flag6">&lt;/p&gt;</code></span> <br>
+                              <span class="lalang"></span><code class="flag6">&lt;p&gt;</code>This is a paragraph<code class="flag6">&lt;/p&gt;</code></span> <br> 
+                              <code class="flag6">&lt;/body&gt;</code><br>
+                           </p> <br>
+                            </div>
+
+                        <div class="right">
+                           <label class="stylesheet">OUTPUT</label>
+                           <iframe id="resultCSS"></iframe>
+                        </div>
+                           </div> 
+                     </p>
+                </div>
+             </div>
+         </div>
+      </div>
+   </div>
+   <div id="controls">
+      <label for="slide1"></label>
+      <label for="slide2"></label>
+      <label for="slide3"></label>
+      <label for="slide4"></label>
+      <label for="slide5"></label>
+      <label for="slide6"></label>
+      <label for="slide7"></label>
+   </div>
+   <div id="bullets">
+      <label for="slide1"></label>
+      <label for="slide2"></label>
+      <label for="slide3"></label>
+      <label for="slide4"></label>
+      <label for="slide5"></label>
+      <label for="slide6"></label>
+      <label for="slide7"></label>
+   </div>
+</div>
+
+<div class="homey"><h1><a href="tutorial-home.html" class="mob">BACK</a></h1></div>
+
+            <section class="shooting-star">
+            <img src="assets/img/earth.svg" alt="" class="home__cloud-1">
+               <span class="shooting"></span>
+               <span class="shooting"></span>
+               <span class="shooting"></span>
+               <span class="shooting"></span>
+               <span class="shooting"></span>
+               <span class="shooting"></span>
+               <span class="shooting"></span>
+               <span class="shooting"></span>
+               <span class="shooting"></span>
+               <span class="shooting"></span>
+         </section>
+
+         </section>
+      </main>
+   </div>
+   </div>
+      
+      <!--=============== GSAP ===============-->
+      <script src="assets/js/gsap.min.js"></script>
+
+      <!--=============== MAIN JS ===============-->
+      <script src="assets/js/main.js"></script>
+   </body>
+</html>

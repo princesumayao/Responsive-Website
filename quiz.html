@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fill in the Blank Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    #result {
+      display: inline-block;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .correct {
+      background-color: rgb(212, 0, 255);
+    }
+    .incorrect {
+      background-color: #ffcccc;
+    }
+  </style>
+</head>
+<body>
+
+<div class="question">
+  <p>Fill in the blank:</p>
+  <h1><code class="flag">&lt;html&gt;</code></h1>
+  <h1><code class="flag">&lt;body&gt;</code></h1>
+  <textarea id="answerInput" rows="1" cols="30" oninput="checkAnswer()"></textarea>
+  <h1><code class="flag">&lt;body&gt;</code></h1>
+  <h1><code class="flag">&lt;html&gt;</code></h1>
+  <br>
+  <iframe id="result"></iframe>
+</div>
+
+<script>
+  function checkAnswer() {
+    var answer = document.getElementById("answerInput").value.trim();
+    var correctAnswer = "<p>Hello World!</p>";
+    var resultDisplay = document.getElementById("result");
+    let result = document.getElementById("result")
+
+    if (answer === correctAnswer) {
+      resultDisplay.innerText = "Correct!";
+      resultDisplay.className = "correct";
+      result.contentDocument.body.innerHTML = "Correct My Nigga";
+    } else {
+      resultDisplay.innerText = "";
+      resultDisplay.className = "";
+      result.contentDocument.body.innerHTML = "";
+    }
+  }
+</script>
+
+</body>
+</html>
